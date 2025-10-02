@@ -1,0 +1,192 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('tech-background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #f0f0f0;
+  opacity: 0;
+  transition: opacity 0.8s ease-in;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+/* Card with light animation */
+.card-container {
+  perspective: 1000px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 16px;
+  padding: 30px;
+  width: 340px;
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.card:hover {
+  transform: rotateY(10deg) rotateX(5deg);
+}
+
+.profile-section {
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #00baff;
+  transition: transform 0.7s ease;
+  opacity: 0;
+  animation: bounceIn 1s ease 0.5s forwards;
+}
+
+.profile-img:hover {
+  transform: scale(1.1);
+}
+
+.info-section h1 {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+  color: #00baff;
+}
+
+.role, .location {
+  font-size: 1em;
+  color: #d0d0d0;
+  margin-bottom: 5px;
+}
+
+.bio {
+  font-size: 0.9em;
+  color: #e0e0e0;
+  margin: 15px 0 20px 0;
+  line-height: 1.4;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #c0c0c0;
+  font-size: 1.5em;
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.3);
+  color: #00baff;
+  text-shadow: 0 0 10px #00baff;
+}
+
+/* Copy email popup */
+.copy-popup {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: #00baff;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.95em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.copy-popup.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* === Animations === */
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Text animation delays */
+.info-section h1,
+.info-section .role,
+.info-section .location,
+.info-section .bio {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.info-section h1 {
+  animation-delay: 0.6s;
+}
+
+.info-section .role {
+  animation-delay: 0.8s;
+}
+
+.info-section .location {
+  animation-delay: 1s;
+}
+
+.info-section .bio {
+  animation-delay: 1.2s;
+}
+
+.typewriter-name {
+  display: inline-block;
+  border-right: 2px solid #00baff;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  50% {
+    border-color: transparent;
+  }
+}
